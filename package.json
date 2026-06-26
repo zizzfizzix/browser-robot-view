@@ -6,26 +6,35 @@
   "private": true,
   "license": "Apache-2.0",
   "scripts": {
-    "dev": "wxt",
-    "dev:firefox": "wxt -b firefox",
-    "build": "wxt build",
-    "build:firefox": "wxt build -b firefox",
-    "zip": "wxt zip",
-    "zip:firefox": "wxt zip -b firefox",
+    "icons": "node scripts/build-icon-bundle.mjs",
+    "dev": "pnpm icons && wxt",
+    "dev:firefox": "pnpm icons && wxt -b firefox",
+    "build": "pnpm icons && wxt build",
+    "build:firefox": "pnpm icons && wxt build -b firefox",
+    "zip": "pnpm icons && wxt zip",
+    "zip:firefox": "pnpm icons && wxt zip -b firefox",
     "compile": "vue-tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "postinstall": "wxt prepare"
+    "postinstall": "wxt prepare && node scripts/build-icon-bundle.mjs"
   },
   "dependencies": {
     "google-robotstxt-parser": "^1.2.0"
   },
   "pnpm": {
-    "onlyBuiltDependencies": ["esbuild", "vue-demi", "@parcel/watcher", "sharp"]
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "vue-demi",
+      "@parcel/watcher",
+      "sharp"
+    ]
   },
   "devDependencies": {
+    "@iconify-json/lucide": "^1.2.114",
+    "@iconify/vue": "^5.0.1",
     "@nuxt/ui": "^4.9.0",
     "@wxt-dev/module-vue": "^1.0.3",
+    "playwright-core": "^1.61.1",
     "tailwindcss": "^4.1.0",
     "typescript": "^5.7.0",
     "vitest": "^2.1.0",
