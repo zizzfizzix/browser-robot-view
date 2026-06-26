@@ -38,7 +38,11 @@ export default defineConfig({
             default_panel: 'sidepanel.html',
           },
           browser_specific_settings: {
-            gecko: { id: 'robot-view@zizzfizzix.dev' },
+            gecko: {
+              id: 'robot-view@zizzfizzix.dev',
+              // The extension sends no data anywhere; required for new AMO listings.
+              data_collection_permissions: { required: ['none'] },
+            },
           },
         }
       : {}),
